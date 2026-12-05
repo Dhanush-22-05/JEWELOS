@@ -1,0 +1,6 @@
+## [artisan-wastage-followup] Implementing fine-weight artisan wastage workflow
+- Codebase/domain discoveries: material returns use persisted fine weight that includes the recoverable scrap component; reconciliation should subtract recoverable scrap exactly once. Automatic reconciliation is safe only when the material issue is fully returned. The existing inventory ledger is the supported path for weight recovery.
+- Wrong assumptions and corrections: the repository-wide backend typecheck is not clean due to unrelated errors in `worker-categories-settlement.test.ts`; changed backend files passed the focused typecheck. Historical wastage rows without the new fine-weight data must remain nullable rather than being represented as known measurements.
+- Debugging dead-ends and what actually worked: retries initially differed because returned fine weight and inherited job-card/order values were persisted together; idempotency comparisons were aligned to those persisted values. The final focused backend tests passed.
+- Techniques/patterns worth reusing: test recovery and return idempotency through the service/integration path; scope both limit resolution and record operations by tenant/branch; use exact fine-weight comparisons and the existing inventory ledger, not settlement deductions.
+- Learnings consumed: []

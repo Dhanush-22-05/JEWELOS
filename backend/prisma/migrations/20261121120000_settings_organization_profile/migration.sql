@@ -1,0 +1,18 @@
+-- AlterTable
+ALTER TABLE "Company" ADD COLUMN "legalName" TEXT,
+ADD COLUMN "gstin" TEXT,
+ADD COLUMN "pan" TEXT,
+ADD COLUMN "registrationNumber" TEXT,
+ADD COLUMN "addressLine1" TEXT,
+ADD COLUMN "addressLine2" TEXT,
+ADD COLUMN "city" TEXT,
+ADD COLUMN "state" TEXT,
+ADD COLUMN "pincode" TEXT,
+ADD COLUMN "country" TEXT DEFAULT 'India',
+ADD COLUMN "phone" TEXT,
+ADD COLUMN "email" TEXT,
+ADD COLUMN "website" TEXT,
+ADD COLUMN "logoUrl" TEXT,
+ADD COLUMN "timezone" TEXT DEFAULT 'Asia/Kolkata',
+ADD COLUMN "financialYearStart" TEXT DEFAULT '2026-04-01',
+ADD COLUMN "currency" TEXT DEFAULT 'INR';

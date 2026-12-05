@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "OldGoldBuyback" ADD COLUMN IF NOT EXISTS "metalType" TEXT NOT NULL DEFAULT 'GOLD';
+

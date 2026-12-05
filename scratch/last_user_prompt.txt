@@ -1,0 +1,582 @@
+<USER_REQUEST>
+# JewelOS ERP — Complete Automatic Accounting Integration
+
+Implement a complete, production-grade, automatic accounting system across the ENTIRE JewelOS ERP.
+
+## 1. Main Objective
+
+Do not limit automatic accounting to Purchases, Sales, Supplier Payments, POS, or Expenses.
+
+Inspect the complete application, every module, every transaction workflow, every posting action, every financial event, and every business operation that affects:
+
+- Money
+- Inventory valuation
+- Assets
+- Liabilities
+- Revenue
+- Expenses
+- Profit and loss
+- Customer balances
+- Supplier balances
+- Tax liabilities
+- Employee liabilities
+- Manufacturing costs
+- Branch financial balances
+
+Every financially relevant completed transaction must automatically generate the correct accounting entries.
+
+Users must NEVER need to manually recreate accounting entries for transactions already completed elsewhere in JewelOS.
+
+## 2. First — Perform a Complete Application Audit
+
+Inspect the entire repository before implementation.
+
+Identify:
+
+- All frontend modules and pages
+- All backend routes, controllers, services, and repositories
+- All database models and Prisma relations
+- All transaction creation and posting workflows
+- Existing accounting implementations
+- Existing automatic journal generation
+- Existing manual journal functionality
+- Existing financial calculations
+- Existing stock valuation logic
+- Existing customer and supplier balance logic
+- Existing branch-based access control
+- Existing GST and tax handling
+- Existing duplicate or incomplete implementations
+
+Create a complete transaction-to-accounting mapping for the entire application.
+
+Do not assume that the listed modules below represent every accounting event.
+
+## 3. Audit Every JewelOS Module
+
+Inspect every module currently available in the application, including:
+
+- Dashboard
+- Human Resources
+- CRM & Customers
+- Sales
+- Billing & POS
+- Suppliers
+- Purchases
+- Stores & Warehouses
+- Inventory
+- Gold & Precious Metals
+- Diamond & Gemstones
+- Manufacturing
+- Karigar / Artisan
+- Design & CAD
+- Repair & Service
+- Accounts & Finance
+- Marketing
+- Logistics & Delivery
+- Quality Control
+- Any additional module discovered in the application
+
+For every module, determine which operations affect accounting and implement automatic accounting for those operations.
+
+## 4. Required Accounting Events
+
+The following are examples, NOT the complete scope.
+
+### Sales and POS
+- Sales invoice posting
+- Cash sales
+- Credit sales
+- Customer advances
+- Partial customer payments
+- Full customer payments
+- Customer refunds
+- Sales returns
+- Credit notes
+- Discounts
+- Making charges
+- Stone charges
+- Wastage charges
+- GST
+- Payment method changes
+- Sales cancellations and reversals
+
+### Purchases and Suppliers
+- Purchase order creation: no accounting entry unless a genuine accounting event occurs
+- Goods receipt: inventory recognition based on the configured accounting policy
+- Purchase invoice posting
+- Direct purchase invoice posting
+- Supplier credit purchases
+- Supplier payments
+- Partial supplier payments
+- Supplier advances
+- Advance adjustments
+- Purchase returns
+- Supplier debit notes
+- Supplier credit notes
+- Purchase discounts
+- Additional purchase charges
+- Freight and other landed costs
+- GST input tax credit
+- Supplier refunds
+- Supplier payment cancellations
+
+### Inventory and Warehouses
+- Stock adjustments
+- Inventory write-offs
+- Stock losses
+- Damaged stock
+- Stock valuation changes
+- Inventory revaluation
+- Scrap
+- Gold melting and refining
+- Metal recovery
+- Purity conversion
+- Wastage accounting
+- Inventory shrinkage
+- Inventory transfers between branches
+- Warehouse transfers
+- Stock discrepancies
+- Inventory reconciliation
+- Stock count differences
+
+Do NOT generate accounting entries for internal transfers that have no financial impact on the organization as a whole.
+
+### Gold and Precious Metals
+- Gold purchases
+- Silver purchases
+- Platinum purchases
+- Old gold purchases
+- Old gold buyback
+- Metal exchange
+- Melting
+- Refining
+- Recovery
+- Purity adjustments
+- Gold loss
+- Gold wastage
+- Metal valuation
+- Metal inventory adjustments
+
+### Diamond and Gemstones
+- Diamond purchases
+- Gemstone purchases
+- Stone inventory valuation
+- Stone sales
+- Stone returns
+- Stone losses
+- Stone write-offs
+- Stone valuation adjustments
+
+### Manufacturing
+- Raw material consumption
+- Gold issue to manufacturing
+- Material return from manufacturing
+- Labour costs
+- Karigar charges
+- Making charges
+- Manufacturing overhead
+- WIP valuation
+- Finished goods production
+- Finished goods inventory
+- Scrap recovery
+- Production loss
+- Manufacturing variances
+- Manufacturing cost allocation
+
+Do not recognize the same material as a second inventory asset during manufacturing.
+
+### Karigar / Artisan
+- Karigar advances
+- Labour payments
+- Making charges payable
+- Material issue
+- Material return
+- Finished jewellery receipt
+- Karigar settlement
+- Karigar deductions
+- Wastage recovery
+- Outstanding karigar balances
+
+### Repair and Service
+- Repair service income
+- Repair charges
+- Customer advances
+- Repair payments
+- Repair refunds
+- Repair material consumption
+- Repair labour costs
+- Service GST
+- Repair cancellation
+- Customer balance settlement
+
+### CRM and Customers
+- Customer credit balances
+- Customer advances
+- Outstanding receivables
+- Customer refunds
+- Loyalty points liability where applicable
+- Credit adjustments
+- Customer account settlements
+
+CRM profile creation alone must not create accounting entries.
+
+### Human Resources
+- Salary accrual
+- Salary payable
+- Payroll processing
+- Employee advances
+- Employee loan balances
+- Salary payments
+- Employer contributions
+- Employee deductions
+- Bonus
+- Incentives
+- Reimbursements
+- Statutory liabilities
+- Payroll reversals
+
+Creating an employee profile alone must not generate financial entries.
+
+### Logistics and Delivery
+- Freight charges
+- Delivery expenses
+- Insurance charges
+- Transportation costs
+- Shipment-related expenses
+- Customer delivery charges
+- Freight payable
+- Insurance claims
+- Cargo losses
+
+Delivery status updates alone must not generate accounting entries.
+
+### Quality Control
+- Rejected inventory
+- Quality-related write-offs
+- Testing charges
+- Assay charges
+- Hallmarking charges
+- Quality inspection expenses
+- Inventory impairment
+- Scrap recovery
+
+Inspection status changes alone must not create financial entries unless they trigger a genuine valuation or financial adjustment.
+
+### Marketing
+- Advertising expenses
+- Marketing campaign expenses
+- Customer promotional discounts
+- Coupon liabilities
+- Reward liabilities
+- Promotional reimbursements
+
+Creating a campaign alone must not create accounting entries.
+
+### Design and CAD
+- Design service expenses
+- Paid design services
+- Design-related production costs
+
+Creating or editing a design alone must not create accounting entries.
+
+## 5. Accounting Engine Architecture
+
+Implement or improve a centralized accounting engine using the existing JewelOS architecture.
+
+Backend:
+- Node.js
+- Express
+- TypeScript
+- Prisma
+- PostgreSQL
+
+Do NOT introduce Java or Spring Boot.
+
+The accounting engine must:
+
+- Generate balanced double-entry journal entries
+- Use configurable account mappings
+- Support transaction-level journal references
+- Support branch-wise accounting
+- Support multi-warehouse inventory accounting
+- Support multiple payment methods
+- Support GST
+- Support customer and supplier sub-ledgers
+- Support cost centers where applicable
+- Support financial periods
+- Support opening balances
+- Support reversals
+- Support audit trails
+- Support accounting reports
+- Support transaction source references
+
+## 6. Account Mapping System
+
+Create a configurable account mapping system.
+
+Examples:
+
+- Inventory Asset Account
+- Gold Inventory Account
+- Silver Inventory Account
+- Diamond Inventory Account
+- WIP Account
+- Finished Goods Account
+- Sales Revenue Account
+- Making Charges Revenue Account
+- Supplier Payable Account
+- Customer Receivable Account
+- Cash Account
+- Bank Accounts
+- GST Input Account
+- GST Output Account
+- Salary Expense Account
+- Salary Payable Account
+- Karigar Payable Account
+- Manufacturing Expense Account
+- Inventory Adjustment Account
+- Inventory Loss Account
+- Scrap Recovery Account
+- Freight Expense Account
+- Repair Revenue Account
+
+Do not hardcode ledger IDs throughout the application.
+
+Use configurable mappings and sensible defaults.
+
+Validate mappings before posting.
+
+## 7. Accounting Rules
+
+Implement correct accounting rules.
+
+- Every posted journal must have equal total debits and credits.
+- Every journal must reference its source transaction.
+- Posted journals must not be silently edited or deleted.
+- Corrections must use reversal and replacement entries.
+- Draft transactions must not generate final posted accounting entries.
+- Cancelled transactions must reverse previously posted accounting entries.
+- Repeated posting must not create duplicate journals.
+- Supplier balances must reconcile with supplier ledger entries.
+- Customer balances must reconcile with customer ledger entries.
+- Cash balances must reconcile with cash ledger entries.
+- Bank balances must reconcile with bank ledger entries.
+- Inventory valuation must reconcile with inventory accounting.
+- GST accounts must reconcile with tax transaction records.
+- Financial reports must use posted accounting data.
+- Opening balances must be handled correctly.
+- Internal stock transfers must not create duplicate organizational inventory value.
+- Manufacturing must correctly transfer inventory value between raw material, WIP, and finished goods.
+- All accounting must respect the correct branch and financial period.
+
+## 8. Prevent Duplicate Accounting
+
+Implement strong duplicate protection.
+
+Use:
+
+- Unique source transaction references
+- Idempotency keys
+- Database constraints
+- Transaction-safe posting
+- Proper Prisma transactions
+- Atomic posting operations
+- Duplicate detection
+- Reversal tracking
+
+A transaction must produce its accounting entries exactly once.
+
+Do not generate accounting entries from multiple frontend components independently.
+
+Use one centralized backend posting mechanism.
+
+## 9. Automatic Posting Workflow
+
+Whenever a financially relevant transaction is completed:
+
+1. Validate the business transaction.
+2. Validate branch authorization.
+3. Validate accounting mappings.
+4. Calculate the correct financial amounts.
+5. Generate balanced journal entries.
+6. Save business transaction and accounting entries atomically.
+7. Update relevant sub-ledgers.
+8. Update financial balances using the existing architecture.
+9. Update reporting data.
+10. Record audit history.
+11. Return posting status to the frontend.
+
+If accounting fails, the business transaction must not be incorrectly marked as successfully posted.
+
+Use the appropriate transaction boundary for each business workflow.
+
+## 10. Accounts & Finance Integration
+
+Automatically populate:
+
+- Chart of Accounts balances
+- General Ledger
+- Trial Balance
+- Profit & Loss
+- Balance Sheet
+- Cash Flow Statement
+- Cash Book
+- Bank Book
+- Customer Ledger
+- Supplier Ledger
+- GST Reports
+- Account Reconciliation
+- Branch Financial Reports
+- Cost Center Reports
+
+Reports must derive from posted journal entries and appropriate accounting data.
+
+Do not use fabricated values or disconnected frontend calculations.
+
+## 11. Opening Balances and Existing Data
+
+Inspect the existing database and accounting records.
+
+Do not destroy existing data.
+
+Do not automatically create duplicate opening balances.
+
+If existing business transactions lack accounting entries:
+
+- Identify them.
+- Create a safe reconciliation/backfill process.
+- Preview proposed accounting entries.
+- Detect existing journal references.
+- Prevent duplicate posting.
+- Require authorized confirmation where appropriate.
+- Preserve audit history.
+
+Do not automatically post historical transactions without an appropriate reconciliation strategy.
+
+## 12. Branch-Based Accounting
+
+Respect existing JewelOS branch-based authorization.
+
+- Main branch users can access permitted branches according to their role.
+- Sub-branch users can access only their authorized branch.
+- Every accounting transaction must carry the correct branch.
+- Branch reports must not leak unauthorized financial information.
+- Consolidated reporting must respect user permissions.
+- Branch transfers must correctly account for inter-branch balances where required.
+
+Do not bypass existing RBAC.
+
+## 13. UI Requirements
+
+Keep Accounts & Finance as the centralized financial control center.
+
+Improve it only where necessary.
+
+Provide:
+
+- Accounting posting status
+- Journal reference
+- Source transaction link
+- Failed posting visibility
+- Reconciliation status
+- Missing account mapping alerts
+- Duplicate posting warnings
+- Branch filters
+- Financial period filters
+- Drill-down from financial reports to transactions
+
+Do not create duplicate payment, receipt, purchase, or sales workflows when those already exist in their respective modules.
+
+Manual journals should remain available only for legitimate accounting adjustments with appropriate authorization.
+
+## 14. Testing Requirements
+
+Create comprehensive tests for:
+
+- Automatic journal generation
+- Debit-credit balancing
+- Purchases
+- Sales
+- POS
+- Supplier payments
+- Customer receipts
+- GST
+- Returns
+- Refunds
+- Inventory adjustments
+- Stock transfers
+- Manufacturing
+- WIP
+- Karigar
+- Repairs
+- Payroll
+- Expenses
+- Freight
+- Branch isolation
+- Idempotency
+- Reversals
+- Duplicate prevention
+- Concurrent posting
+- Opening balances
+- Financial reports
+- Audit trails
+
+Test actual accounting values, not only HTTP success responses.
+
+## 15. Execution Instructions
+
+Do not stop after creating an audit report or implementation plan.
+
+Proceed to implement the complete accounting integration.
+
+Work module by module, using the existing architecture.
+
+Do not replace working modules unnecessarily.
+
+Do not remove existing functionality.
+
+Do not introduce duplicate accounting implementations.
+
+Run:
+
+- Backend tests
+- Frontend tests
+- TypeScript checks
+- Prisma validation
+- Database migration checks
+- Production build
+
+Fix all relevant failures introduced by the implementation.
+
+## 16. Final Deliverable
+
+Provide:
+
+1. Complete list of audited modules.
+2. Complete list of financial events identified.
+3. Implemented automatic accounting workflows.
+4. Account mapping configuration.
+5. Database changes and migrations.
+6. Files created or modified.
+7. Test results.
+8. Any remaining unsupported accounting events.
+9. Any workflows requiring manual accounting.
+10. Actual verification results.
+
+Do not claim complete automatic accounting if any financially relevant module or workflow remains unimplemented.
+
+**Final requirement: Every financially relevant completed transaction across the entire JewelOS ERP must automatically create correct, balanced, branch-aware, auditable accounting entries exactly once, with no duplicate manual entry required.**
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-16T12:36:26+05:30.
+
+The user's current state is as follows:
+Active Document: d:\JEWELOS\scripts\ensure-db.js (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 12
+Other open documents:
+- d:\JEWELOS\spring-backend\MIGRATION_AUDIT.md (LANGUAGE_UNSPECIFIED)
+- d:\JEWELOS\spring-backend\CUTOVER_RUNBOOK.md (LANGUAGE_UNSPECIFIED)
+- d:\JEWELOS\.github\modernize\java-upgrade\20261004193113\summary.md (LANGUAGE_UNSPECIFIED)
+- d:\JEWELOS\.github\modernize\java-upgrade\20261004163300\summary.md (LANGUAGE_UNSPECIFIED)
+- d:\JEWELOS\.github\modernize\java-upgrade\20261004193113\plan.md (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>

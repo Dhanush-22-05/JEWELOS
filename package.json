@@ -1,0 +1,21 @@
+{
+  "name": "jewelos",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node scripts/start-jewelos.js",
+    "start": "node scripts/start-jewelos.js",
+    "supervisor": "node scripts/backend-supervisor.js",
+    "ensure-db": "node scripts/ensure-db.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "concurrently": "^10.0.5",
+    "playwright": "^1.65.1"
+  }
+}

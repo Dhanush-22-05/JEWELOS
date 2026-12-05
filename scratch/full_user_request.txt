@@ -1,0 +1,251 @@
+<USER_REQUEST>
+# JewelOS — Complete Raw Materials, Ready-Made Stock and Manufacturing Integration
+
+Implement this feature in the existing JewelOS project as quickly as possible without compromising correctness.
+
+## A. Mandatory Project Rules
+
+- Backend: Node.js, Express, TypeScript, Prisma and PostgreSQL.
+- Do not introduce Java or Spring Boot.
+- Inspect the existing codebase and database schema before making changes.
+- Preserve existing functionality and data.
+- Do not create duplicate inventory systems.
+- Reuse existing stock-entry, diamond-certification, inventory-ledger, Karigar and Manufacturing services wherever appropriate.
+- Do not mark the task complete until the available verification steps have been run.
+
+## B. Separate Raw Materials from Ready-Made Jewellery
+
+The existing Stock Entry feature is for ready-made jewellery. Preserve its current purpose.
+
+Implement separate inventory workflows for:
+
+1. Raw gold.
+2. Raw silver.
+3. Raw platinum.
+4. Loose diamonds.
+5. Loose gemstones.
+6. Ready-made jewellery and other existing finished-stock categories.
+
+Do not mix raw materials with finished jewellery in stock balances or inventory reports.
+
+Use a shared raw-material architecture where practical, but retain material-specific attributes, validation and stock units.
+
+### Raw Metals
+
+Support:
+- Gold, silver and platinum.
+- Purity or fineness.
+- Gross weight, applicable deductions and net metal weight.
+- Supplier and purchase reference.
+- Purchase rate and total cost.
+- Receipt date and stock-entry reference.
+- Opening stock and purchase receipts.
+- Available, issued, returned and outstanding quantities.
+
+Store weights with suitable decimal precision. Do not use floating-point arithmetic for financial or inventory calculations.
+
+Maintain separate balances by metal type, purity, location and other relevant stock dimensions.
+
+### Raw Diamonds
+
+Reuse the existing Diamond Stock Entry workflow. Do not create a second independent diamond-entry system.
+
+Support:
+- Natural and lab-grown diamonds.
+- Individual stones and bulk lots, as appropriate.
+- Number of pieces.
+- Carat weight.
+- Shape, cut, colour, clarity and other existing diamond attributes.
+- Certificate number and certifying laboratory when applicable.
+- Supplier, purchase reference, purchase cost and receipt date.
+- Lot, barcode or individual-stone tracking according to the existing data model.
+
+Preserve the existing duplicate-certificate validation and certification features.
+
+### Raw Gemstones
+
+Support:
+- Gemstone type and variety.
+- Natural or synthetic origin when applicable.
+- Piece count and carat weight.
+- Relevant quality, size and certification attributes.
+- Supplier, purchase reference and cost.
+
+Do not force gemstones or diamonds into gold-weight units.
+
+## C. Separate Raw-Material and Ready-Made Stock Entry
+
+Provide clearly distinguished workflows:
+
+1. Raw Metal Stock Entry.
+2. Existing Diamond Stock Entry, extended only where necessary.
+3. Raw Gemstone Stock Entry, reusing existing gemstone capabilities.
+4. Existing Ready-Made Jewellery Stock Entry.
+
+Each receipt must update the correct inventory balance and ledger exactly once.
+
+Do not treat every item in inventory as a raw material. Use appropriate stock categories and enforce their business rules.
+
+## D. Integrate Material Issue with Karigar / Artisan
+
+The existing Karigar/Artisan workflow must issue material from the relevant raw-material inventory.
+
+The issue screen must support applicable material types:
+- Gold.
+- Silver.
+- Platinum.
+- Diamonds.
+- Gemstones.
+
+Capture:
+- Issue number and date.
+- Karigar.
+- Material type and stock item.
+- Purity, lot or individual-stone reference where applicable.
+- Quantity and unit.
+- Job Card and Production Order when applicable.
+- Expected return date and notes.
+
+Before issuing material, validate the available stock.
+
+On a successful issue:
+- Reduce available raw-material stock.
+- Increase the quantity held by the Karigar.
+- Create the appropriate inventory ledger transaction.
+- Link the issue to the relevant job.
+- Record an audit trail.
+
+A single issue must never deduct stock twice.
+
+## E. Material Return and Reconciliation
+
+Allow the Karigar to return:
+- Unused metal.
+- Unused diamonds.
+- Unused gemstones.
+- Completed jewellery.
+- Applicable scrap, recovered metal or other recoverable material.
+
+Track consumed material, returned material, wastage and unexplained differences separately.
+
+Use appropriate units and business rules for each material.
+
+Do not automatically classify unexplained differences as acceptable wastage.
+
+Prevent invalid returns, over-returns and duplicate submissions.
+
+For individually tracked diamonds, preserve the stone identity or certificate association when the existing workflow supports it.
+
+## F. BOM and Manufacturing Integration
+
+Connect the material inventory to:
+- Bills of Materials (BOMs).
+- Production Orders.
+- Job Cards.
+- Material Issue and Return.
+- Production Output.
+- Wastage Management.
+- Production Costing.
+
+A BOM should define the required material, quantity, unit and applicable quality or purity.
+
+Production output should record which materials were consumed and which finished items were produced.
+
+The same physical material must never be counted twice when it moves between raw stock, Karigar custody, work in progress and finished-goods inventory.
+
+Use transaction-safe stock movements and maintain an auditable history.
+
+## G. Sidebar Rules — Strict
+
+Keep every feature exclusively under its appropriate existing sidebar section.
+
+- Inventory / Precious Metals: raw-metal stock entry, raw-metal inventory and existing ready-made stock features.
+- Diamond & Gemstones: existing diamond stock entry, diamond inventory, certification details and gemstone stock features.
+- Karigar / Artisan: material issue, material return and Karigar material balances.
+- Manufacturing: Production Orders, BOMs, Job Cards, Material Issue and Return integration, Production Output, Wastage Management and Production Costing.
+
+These are functional ownership rules, not permission to create duplicate navigation items.
+
+Inspect the actual sidebar configuration and preserve the existing navigation hierarchy. Reuse the established sidebar section names where they already exist.
+
+Do not:
+- Add the same feature to multiple sidebar sections.
+- Create duplicate stock-entry screens for the same material.
+- Put manufacturing features at the top level when they belong under Manufacturing.
+- break existing routes, permissions or active-menu highlighting.
+
+## H. Data Integrity and Security
+
+- Inspect and reuse existing Prisma models when appropriate.
+- Create migrations only when necessary.
+- Use atomic database transactions for stock receipts, issues, returns and production movements.
+- Validate all stock changes on the server.
+- Prevent negative stock unless an explicitly configured business rule allows it.
+- Prevent duplicate submissions and duplicate ledger movements.
+- Apply existing authentication, authorization and tenant/store rules.
+- Preserve existing stock and transaction history.
+- Never silently rewrite or delete existing inventory records to make balances appear correct.
+
+## I. UI and Testing
+
+Follow the existing JewelOS theme, forms, tables, validation, responsive layout and navigation patterns.
+
+Test:
+- Raw gold, silver and platinum receipts.
+- Diamond receipts and certification.
+- Gemstone receipts.
+- Ready-made stock entry regression.
+- Material issue and return for every supported material type.
+- Karigar outstanding balances.
+- BOM and Job Card integration.
+- Production output and wastage reconciliation.
+- Insufficient stock.
+- Duplicate submissions.
+- Purity, carat and unit conversions.
+- Database transaction failures.
+- Navigation placement and permissions.
+
+Run backend tests, frontend tests, TypeScript checks and the production build.
+
+Run live database integration tests if the configured database is available. Clearly report any tests that could not be run.
+
+## J. Required Deliverables
+
+After implementation:
+
+1. Summarize the features implemented.
+2. List the files changed and database migrations created.
+3. Report actual test results and unresolved issues.
+4. Confirm the final sidebar placement.
+5. Create a complete, beginner-friendly document named `JEWELOS_RAW_MATERIALS_USER_MANUAL.md`.
+
+The manual must explain:
+- How to enter opening stock.
+- How to receive purchased raw metals.
+- How to receive raw diamonds and gemstones.
+- How ready-made jewellery stock entry differs from raw-material entry.
+- How to issue materials to a Karigar.
+- How to create and link a Job Card and BOM.
+- How to record material returns.
+- How to record production output and wastage.
+- How to inspect available stock and Karigar balances.
+- How to investigate stock discrepancies.
+- One complete worked example for gold and another for diamonds.
+
+Include the actual sidebar paths and screen names found in the implementation. Include screenshots only if they can be captured from the real application.
+
+Do not write instructions for screens that do not exist. Do not claim a feature is complete unless it has actually been implemented and verified.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-29T13:01:07+05:30.
+
+The user's current state is as follows:
+Active Document: d:\JEWELOS\backend\src\stones\diamond-lifecycle.e2e.test.ts (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 1
+Other open documents:
+- d:\JEWELOS\spring-backend\MIGRATION_AUDIT.md (LANGUAGE_UNSPECIFIED)
+- d:\JEWELOS\spring-backend\CUTOVER_RUNBOOK.md (LANGUAGE_UNSPECIFIED)
+- d:\JEWELOS\.github\modernize\java-upgrade\20261004193113\summary.md (LANGUAGE_UNSPECIFIED)
+- d:\JEWELOS\.github\modernize\java-upgrade\20261004163300\summary.md (LANGUAGE_UNSPECIFIED)
+- d:\JEWELOS\.github\modernize\java-upgrade\20261004193113\plan.md (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>

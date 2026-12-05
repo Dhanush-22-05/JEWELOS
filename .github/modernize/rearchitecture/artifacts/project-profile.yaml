@@ -1,0 +1,39 @@
+﻿project:
+  scope_path: "."
+  loc: 190347
+  languages: [JavaScript/TypeScript]
+  git: false
+  structure:
+    backend: "Node/Express/TypeScript service"
+    frontend: "React client"
+    docs: "Documentation and verification reports"
+    scripts: "Operational scripts"
+  notes: "JewelOS manufacturing application; user limits changes to Manufacturing and directly related integrations."
+assessment:
+  change_type: upgrade
+  rationale: |
+    Same-stack brownfield repair of verified Manufacturing defects; preserve React, Node/Express/TypeScript, Prisma, and PostgreSQL without architectural replacement.
+  transformations:
+    - fromStack: "React + Node/Express/TypeScript + Prisma + PostgreSQL"
+      toStack: "React + Node/Express/TypeScript + Prisma + PostgreSQL"
+  grouping_needed: false
+  deep_planning: false
+progress_sync:
+  run_id: "2e1fc587-af57-4566-84f0-357ecce2ee01"
+  grouping_mode: none
+  execution_mode: undecided
+  plan_start_time: "2026-11-02T07:47:03Z"
+  plan_completed_time: "2026-11-02T07:47:03Z"
+  execution_start_time: null
+  execution_completed_time: null
+  validation_start_time: null
+  validation_completed_time: null
+  total_phases: 7
+  completed_phases: 0
+  total_modules: 2
+  completed_modules: 0
+  total_tasks: 7
+  completed_tasks: 0
+  total_commits: 0
+  build_verified: false
+  test_verified: false

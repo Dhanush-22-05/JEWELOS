@@ -1,0 +1,107 @@
+{
+  "apiKeys": [
+    {
+      "id": "key-default-pos",
+      "name": "Main Showroom POS Terminal",
+      "keyPrefix": "jwl_live_7f82b4",
+      "keyHash": "d7a8fbb307d7809469ca933b02d8cf5e6c30e42a35ce62f63f5715d344171b3e",
+      "scopes": [
+        "pos:write",
+        "sales:read",
+        "inventory:read",
+        "customers:read"
+      ],
+      "environment": "production",
+      "status": "ACTIVE",
+      "createdAt": "2026-10-31T20:00:53.841Z",
+      "lastUsedAt": "2026-11-30T19:45:53.842Z",
+      "expiresAt": null
+    },
+    {
+      "id": "key-default-sync",
+      "name": "E-Commerce Website Inventory Sync",
+      "keyPrefix": "jwl_live_2c91a0",
+      "keyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scopes": [
+        "inventory:read",
+        "products:read",
+        "orders:write",
+        "rates:read"
+      ],
+      "environment": "production",
+      "status": "ACTIVE",
+      "createdAt": "2026-11-16T20:00:53.842Z",
+      "lastUsedAt": "2026-11-30T18:00:53.842Z",
+      "expiresAt": null
+    },
+    {
+      "id": "key-default-sandbox",
+      "name": "Mobile App Staging Sandbox",
+      "keyPrefix": "jwl_test_5d13e9",
+      "keyHash": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+      "scopes": [
+        "*"
+      ],
+      "environment": "test",
+      "status": "ACTIVE",
+      "createdAt": "2026-11-25T20:00:53.842Z",
+      "lastUsedAt": "2026-11-29T20:00:53.842Z",
+      "expiresAt": "2027-01-29T20:00:53.842Z"
+    }
+  ],
+  "webhooks": [
+    {
+      "id": "wh-default-erp-sync",
+      "url": "https://api.jewelos-cloud.internal/hooks/inventory-sync",
+      "description": "Real-time stock level synchronization to central vault ledger",
+      "secret": "whsec_99a82b4c7f01de45821035ac",
+      "events": [
+        "inventory.stock_updated",
+        "inventory.transfer_completed",
+        "qc.huid_verified"
+      ],
+      "status": "ACTIVE",
+      "createdAt": "2026-11-10T20:00:53.842Z",
+      "lastDeliveredAt": "2026-11-30T19:50:53.842Z",
+      "lastDeliveryStatus": 200,
+      "failureCount": 0
+    },
+    {
+      "id": "wh-default-whatsapp",
+      "url": "https://notify.jewelos.in/webhooks/customer-receipts",
+      "description": "Customer digital invoice & WhatsApp bill dispatcher",
+      "secret": "whsec_33d71e892c55fa87901b44fe",
+      "events": [
+        "sales.invoice_created",
+        "sales.payment_received"
+      ],
+      "status": "ACTIVE",
+      "createdAt": "2026-11-20T20:00:53.842Z",
+      "lastDeliveredAt": "2026-11-30T19:15:53.842Z",
+      "lastDeliveryStatus": 200,
+      "failureCount": 0
+    }
+  ],
+  "deliveryLogs": [
+    {
+      "id": "del-log-1",
+      "webhookId": "wh-default-erp-sync",
+      "event": "inventory.stock_updated",
+      "statusCode": 200,
+      "durationMs": 42,
+      "payloadPreview": "{\"sku\":\"SKU-100\",\"branch\":\"Main Branch\",\"quantity\":1,\"weight\":4.5}",
+      "deliveredAt": "2026-11-30T19:50:53.842Z",
+      "status": "SUCCESS"
+    },
+    {
+      "id": "del-log-2",
+      "webhookId": "wh-default-whatsapp",
+      "event": "sales.invoice_created",
+      "statusCode": 200,
+      "durationMs": 118,
+      "payloadPreview": "{\"invoiceNumber\":\"INV-2026-0042\",\"customerMobile\":\"9876543210\",\"grandTotal\":85200}",
+      "deliveredAt": "2026-11-30T19:15:53.842Z",
+      "status": "SUCCESS"
+    }
+  ]
+}
